@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>Paper Path · Bilingual print editor</title><link rel="stylesheet" href="style.css"><style id="paperSize"></style><script type="module" src="app.mjs"></script></head>
+<body>
+<header>
+ <h1><svg viewBox="0 0 54 52" aria-hidden="true"><path fill="#1214df" d="M2 25L50 3l2 31-18-4-13 18v-19z"/><path fill="#060996" d="M20 29L50 3 24 34l-3 14z"/><path d="M50 3L20 29" stroke="#727dff"/></svg>Paper Path</h1>
+ <div class="bar">
+  <button id="import">Import CSV</button>
+  <button class="primary" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h2"/></svg><span>Print 2 pages</span></button>
+ </div>
+</header>
+<main>
+ <aside>
+  <nav aria-label="Editor">
+   <button id="schedule" aria-pressed="true">Schedule</button>
+   <button id="layout" aria-pressed="false">Layout</button>
+   <button id="review" aria-pressed="false">Review<sup id="alertCount" hidden></sup></button>
+  </nav>
+  <div id="panel"></div>
+  <button id="goPreview" class="mobile">See preview ↓</button>
+ </aside>
+ <section id="desk" aria-label="Print preview">
+  <div class="controls">
+   <div class="switch"><button lang="en" id="en">English</button><button lang="es" id="es">Español</button></div>
+   <div class="pager">
+    <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <output id="pageNo">1 / 2</output>
+    <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   </div>
+  </div>
+  <div id="frame"><div id="preview"></div></div><button id="goEdit" class="mobile">↑ Back to editor</button>
+ </section>
+</main>
+<div id="printout"></div><div id="measure" aria-hidden="true"></div>
+<div id="notice" role="status" hidden></div>
+<dialog id="load" aria-labelledby="importName">
+ <h2 id="importName">Import a schedule</h2>
+ <p>Use a UTF-8 CSV with these headings and up to 40 events. Times use the 24-hour clock.</p>
+ <code>time,en,es,place,place_es</code>
+ <button id="exampleFile" class="tertiary">Download example CSV</button>
+ <label>Schedule file<input type="file" id="file" accept=".csv,text/csv"></label>
+ <p id="filemsg" role="status">Your file stays in this browser.</p>
+ <div class="bar"><button id="cancel">Cancel</button><button class="primary" id="apply" disabled>Replace events</button></div>
+</dialog>
+</body></html>
